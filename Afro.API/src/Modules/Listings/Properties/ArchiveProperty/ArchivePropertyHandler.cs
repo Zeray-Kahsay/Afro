@@ -12,7 +12,7 @@ public sealed class ArchivePropertyHandler(AppDbContext dbContext)
     {
         var property = await dbContext.Properties
                     .FirstOrDefaultAsync(x => x.Id == propertyId, ct);
-        
+
         if (property is null)
         {
             return Result.Failure(ListingErrors.PropertyNotFound);
@@ -20,7 +20,7 @@ public sealed class ArchivePropertyHandler(AppDbContext dbContext)
 
         if (property.Status == Domain.ListingStatus.Archived)
         {
-            return Result.Failure(ListingErrors.PropertyAlreadyAchived);
+            return Result.Failure(ListingErrors.PropertyAlreadyArchived);
         }
 
         property.Archive();

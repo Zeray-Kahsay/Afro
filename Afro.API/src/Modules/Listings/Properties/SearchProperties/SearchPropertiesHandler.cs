@@ -12,12 +12,12 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
                     // .Include(x => x.Owner)
                     // .Include(x => x.Images)
                     .AsQueryable();
-        
+
         // Search by TITLE || DESCRIPTION
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
-            properties = properties.Where(x => 
-                x.Title.Contains(query.Search) || 
+            properties = properties.Where(x =>
+                x.Title.Contains(query.Search) ||
                 x.Description.Contains(query.Search)
             );
         }
@@ -31,13 +31,13 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
         //Search by PURPOSE
         if (query.Purpose is not null)
         {
-            properties = properties.Where(x => x.Purpose == query.Purpose);
+            properties = properties.Where(x => x.PropertyPurpose == query.Purpose);
         }
 
         // Search by TYPE
         if (query.Type is not null)
         {
-            properties = properties.Where(x => x.Type == query.Type);
+            properties = properties.Where(x => x.PropertyType == query.Type);
         }
 
         // Search by STATUS
@@ -91,8 +91,8 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
                     x.City,
                     x.Owner.FullName,
                     x.Owner.PhoneNumber,
-                    x.Purpose,
-                    x.Type,
+                    x.PropertyPurpose,
+                    x.PropertyType,
                     x.Status,
                     x.Images
                         .Where(i => i.IsCover)

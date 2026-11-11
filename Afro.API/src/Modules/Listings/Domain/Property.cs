@@ -7,8 +7,10 @@ public sealed class Property
     public string Title { get; private set; } = null!;
     public string Description { get; private set; } = null!;
     public decimal Price { get; private set; }
-    public PropertyPurpose Purpose { get; private set; }
-    public PropertyType Type { get; private set; }
+    public Guid PropertyPurposeId { get; private set; }
+    public PropertyPurpose PropertyPurpose { get; private set; } = null!;
+    public Guid PropertyTypeId { get; private set; }
+    public PropertyType PropertyType { get; private set; } = null!;
     public int? Bedrooms { get; private set; }
     public int? Bathrooms { get; private set; }
     public decimal? Area { get; private set; }
@@ -44,24 +46,38 @@ public sealed class Property
 
     )
     {
+        ArgumentNullException.ThrowIfNull(purpose);
+        ArgumentNullException.ThrowIfNull(type);
+
+        var now = DateTime.UtcNow;
+
         return new Property
         {
             Id = Guid.NewGuid(),
+
             OwnerId = ownerId,
+
             Title = title,
             Description = description,
             Price = price,
-            Purpose = purpose,
-            Type = type,
+
+            PropertyPurposeId = purpose.Id,
+            PropertyPurpose = purpose,
+
+            PropertyTypeId = type.Id,
+            PropertyType = type,
+
             Bedrooms = bedrooms,
             Bathrooms = bathrooms,
             Area = area,
             Country = country,
             City = city,
             AddressLine = addressLine,
+
             Status = ListingStatus.Draft,
-            CreatedAtUtc = DateTime.UtcNow,
-            UpdatedAtUtc = DateTime.UtcNow,
+
+            CreatedAtUtc = now,
+            UpdatedAtUtc = now,
         };
     }
 
@@ -83,7 +99,7 @@ public sealed class Property
             throw new InvalidOperationException($"A property cannot have more than {MaximumImages} images");
         }
 
-        if (_images.Any(x => 
+        if (_images.Any(x =>
             x.StorageProvider == storageProvider && x.StorageKey.Equals(storageKey, StringComparison.OrdinalIgnoreCase)
          ))
         {
@@ -124,7 +140,7 @@ public sealed class Property
         {
             throw new InvalidOperationException("Archived property cannot be published");
         }
-       
+
         if (_images.Count == 0)
         {
             throw new InvalidOperationException("Property must contain at least one image");
@@ -167,15 +183,20 @@ public sealed class Property
         string country,
         string city,
         string? addressLine
-    
+
     )
     {
         OwnerId = ownerId;
         Title = title;
         Description = description;
         Price = price;
-        Purpose = purpose;
-        Type = type;
+
+        PropertyPurposeId = purpose.Id;
+        PropertyPurpose = purpose;
+
+        PropertyTypeId = type.Id;
+        PropertyType = type;
+        
         Bedrooms = bedrooms;
         Bathrooms = bathrooms;
         Area = area;

@@ -10,13 +10,6 @@ public sealed class PropertyConfiguration : IEntityTypeConfiguration<Property>
     {
         builder.ToTable("Properties");
 
-        builder.HasIndex(p => p.OwnerId);
-
-        builder.HasIndex(p => new
-        {
-            p.CreatedAtUtc,
-            p.Id
-        });
 
         builder.HasKey(p => p.Id);
 
@@ -45,12 +38,6 @@ public sealed class PropertyConfiguration : IEntityTypeConfiguration<Property>
         builder.Property(p => p.Area)
             .HasPrecision(18, 2);
 
-        builder.Property(p => p.Purpose)
-            .HasConversion<int>();
-
-        builder.Property(p => p.Type)
-            .HasConversion<int>();
-
         builder.Property(p => p.Status)
             .HasConversion<int>();
 
@@ -60,15 +47,39 @@ public sealed class PropertyConfiguration : IEntityTypeConfiguration<Property>
         builder.Property(p => p.UpdatedAtUtc)
             .IsRequired();
 
-        builder.HasIndex(p => p.Status);
-        builder.HasIndex(p => p.Type);
-        builder.HasIndex(p => p.Purpose);
-        builder.HasIndex(p => p.City);
-        builder.HasIndex(p => p.Price);
-
+        // Owner relationship
         builder.HasOne(p => p.Owner)
             .WithMany(ow => ow.Properties)
             .HasForeignKey(p => p.OwnerId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Property purpose relationship
+        builder.HasOne(p => p.PropertyPurpose)
+            .WithMany()
+            .HasForeignKey(p => p.PropertyPurposeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Property type relationship
+        builder.HasOne(p => p.PropertyType)
+            .WithMany()
+            .HasForeignKey(p => p.PropertyTypeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+
+
+        // Indexes
+        builder.HasIndex(p => p.OwnerId);
+
+        builder.HasIndex(p => new
+        {
+            p.CreatedAtUtc,
+            p.Id
+        });
+        builder.HasIndex(p => p.Status);
+        builder.HasIndex(p => p.PropertyTypeId);
+        builder.HasIndex(p => p.PropertyPurposeId);
+        builder.HasIndex(p => p.City);
+        builder.HasIndex(p => p.Price);
+
     }
 }
