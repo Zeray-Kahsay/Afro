@@ -1,3 +1,4 @@
+using Afro.API.src.Infrastructure.Seed;
 using Afro.API.src.Modules.Listings.Domain;
 using Microsoft.EntityFrameworkCore;
 
@@ -36,5 +37,7 @@ public sealed class PropertyPurposeConfiguration : IEntityTypeConfiguration<Prop
             x.IsActive,
             x.DisplayOrder
         });
+
+        builder.HasData(PropertyPurposeSeedData.All);
     }
 }

@@ -7,10 +7,10 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
 {
     public async Task<SearchPropertiesResponse> HandleAsync(SearchPropertiesQuery query, CancellationToken ct)
     {
+        var pageSize = Math.Clamp(query.PageSize, 1, 100);
+
         var properties = dbContext.Properties
                     .AsNoTracking()
-                    // .Include(x => x.Owner)
-                    // .Include(x => x.Images)
                     .AsQueryable();
 
         // Search by TITLE || DESCRIPTION
@@ -29,53 +29,58 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
         }
 
         //Search by PURPOSE
-        if (query.Purpose is not null)
+        if (query.PropertyPurposeId.HasValue)
         {
-            properties = properties.Where(x => x.PropertyPurpose == query.Purpose);
+            properties = properties.Where(x => x.PropertyPurposeId == query.PropertyPurposeId.Value);
         }
 
         // Search by TYPE
-        if (query.Type is not null)
+        if (query.PropertyTypeId.HasValue)
         {
-            properties = properties.Where(x => x.PropertyType == query.Type);
+            properties = properties.Where(x => x.PropertyTypeId == query.PropertyTypeId.Value);
         }
 
         // Search by STATUS
-        if (query.Status is not null)
+        if (query.Status.HasValue)
         {
-            properties = properties.Where(x => x.Status == query.Status);
+            properties = properties.Where(x => x.Status == query.Status.Value);
         }
 
         // Country
         if (!string.IsNullOrWhiteSpace(query.Country))
         {
+            var country = query.Country.Trim();
             properties = properties.Where(x => x.Country == query.Country);
         }
 
         // City
         if (!string.IsNullOrWhiteSpace(query.City))
         {
+            var city = query.City.Trim();
             properties = properties.Where(x => x.City == query.City);
         }
 
         // Price
 
-        if (query.MinPrice is not null)
+        if (query.MinPrice.HasValue)
         {
-            properties = properties.Where(x => x.Price >= query.MinPrice);
+            properties = properties.Where(x => x.Price >= query.MinPrice.Value);
         }
 
-        if (query.MaxPrice is not null)
+        if (query.MaxPrice.HasValue)
         {
-            properties = properties.Where(x => x.Price <= query.MaxPrice);
+            properties = properties.Where(x => x.Price <= query.MaxPrice.Value);
         }
 
         // KEYSET PAGINATION
-        if (query.CursorCreateAtUtc is not null && query.CursorId is not null)
+        if (query.CursorCreateAtUtc.HasValue && query.CursorId.HasValue)
         {
-            properties = properties.Where(x => x.CreatedAtUtc < query.CursorCreateAtUtc ||
+            var cursorDate = query.CursorCreateAtUtc.Value;
+            var cursorId = query.CursorId.Value;
+
+            properties = properties.Where(x => x.CreatedAtUtc < cursorDate ||
             (
-                x.CreatedAtUtc == query.CursorCreateAtUtc && x.Id.CompareTo(query.CursorId.Value) < 0
+                x.CreatedAtUtc == cursorDate && x.Id.CompareTo(cursorId) < 0
             ));
         }
 
@@ -83,7 +88,7 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
         var results = await properties
                 .OrderByDescending(x => x.CreatedAtUtc)
                 .ThenByDescending(x => x.Id)
-                .Take(query.PageSize + 1)
+                .Take(pageSize + 1)
                 .Select(x => new PropertySummaryResponse(
                     x.Id,
                     x.Title,
@@ -91,8 +96,16 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
                     x.City,
                     x.Owner.FullName,
                     x.Owner.PhoneNumber,
-                    x.PropertyPurpose,
-                    x.PropertyType,
+                    new PropertyConfigurationResponse(
+                        x.PropertyPurpose.Id,
+                        x.PropertyPurpose.Code,
+                        x.PropertyPurpose.Name
+                    ),
+                    new PropertyConfigurationResponse(
+                        x.PropertyType.Id,
+                        x.PropertyType.Code,
+                        x.PropertyType.Name
+                    ),
                     x.Status,
                     x.Images
                         .Where(i => i.IsCover)
@@ -103,7 +116,7 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
 
 
         // CURSOR CALCULATION
-        var hasNext = results.Count > query.PageSize;
+        var hasNext = results.Count > pageSize;
 
         if (hasNext)
         {
@@ -114,9 +127,7 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
 
         return new SearchPropertiesResponse(
             results,
-            hasNext
-            ? last?.CreatedAtUtc
-            : null,
+            hasNext ? last?.CreatedAtUtc : null,
             hasNext ? last?.Id : null
         );
 

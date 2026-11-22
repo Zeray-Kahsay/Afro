@@ -1,3 +1,4 @@
+using Afro.API.src.Infrastructure.Seed;
 using Afro.API.src.Modules.Listings.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -21,7 +22,6 @@ public sealed class PropertyTypeConfiguration : IEntityTypeConfiguration<Propert
             .HasMaxLength(100);
         
         builder.Property(x => x.Description)
-            .IsRequired()
             .HasMaxLength(500);
 
         builder.Property(x => x.IsActive)
@@ -48,6 +48,8 @@ public sealed class PropertyTypeConfiguration : IEntityTypeConfiguration<Propert
             x.IsActive,
             x.DisplayOrder
         });
+
+        builder.HasData(PropertyTypeSeedData.All);
             
         
 

@@ -66,6 +66,29 @@ public sealed class PropertyPurpose
         UpdatedAtUtc = DateTime.UtcNow;
     }
 
+    internal static PropertyPurpose CreateSeed(
+        Guid id,
+        string code,
+        string name,
+        string? description,
+        int displayOrder
+    )
+    {
+        var now = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+        return new PropertyPurpose
+        {
+            Id = id,
+            Code = code,
+            Name = name,
+            Description = description,
+            IsActive = true,
+            DisplayOrder = displayOrder,
+            CreatedAtUtc = now,
+            UpdatedAtUtc = now,
+        };
+    }
+
 
 
 

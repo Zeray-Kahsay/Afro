@@ -6,8 +6,8 @@ public sealed class SearchPropertiesQuery
 {
     public string? Search { get; init; }
     public string?  OwnerPhoneNumber  { get; init; }
-    public PropertyPurpose? Purpose  { get; init; }
-    public PropertyType? Type  { get; init; }
+    public Guid? PropertyPurposeId  { get; init; }
+    public Guid? PropertyTypeId   { get; init; }
     public ListingStatus? Status  { get; init; }
     public string? Country { get; init; }
     public string? City { get; init; }

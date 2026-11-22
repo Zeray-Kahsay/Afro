@@ -12,6 +12,8 @@ public sealed class GetPropertyHandler(AppDbContext dbContext)
         var property = await dbContext.Properties
                     .AsNoTracking()
                     .Include(x => x.Owner)
+                    .Include(x => x.PropertyPurpose)
+                    .Include(x => x.PropertyType)
                     .Include(x => x.Images)
                     .FirstOrDefaultAsync(x => x.Id == propertyId, ct);
 
@@ -29,8 +31,17 @@ public sealed class GetPropertyHandler(AppDbContext dbContext)
                 property.Title,
                 property.Description,
                 property.Price,
-                property.PropertyPurpose,
-                property.PropertyType,
+                new PropertyConfigurationResponse(
+                    property.PropertyPurpose.Id,
+                    property.PropertyPurpose.Code,
+                    property.PropertyPurpose.Name
+                ),
+                new PropertyConfigurationResponse(
+                    property.PropertyType.Id,
+                    property.PropertyType.Code,
+                    property.PropertyType.Name
+                ),
+
                 property.Status,
                 property.Bedrooms,
                 property.Bathrooms,

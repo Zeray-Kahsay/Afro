@@ -1,3 +1,4 @@
+using Afro.API.src.Infrastructure.Persistence.Configurations;
 using Afro.API.src.Modules.Listings.Domain;
 
 namespace Afro.API.src.Modules.Listings.Properties.GetProperty;
@@ -10,8 +11,8 @@ public sealed record PropertyDetailsResponse(
     string Title,
     string Description,
     decimal Price,
-    PropertyPurpose Purpose,
-    PropertyType Type,
+    PropertyConfigurationResponse PropertyPurpose,
+    PropertyConfigurationResponse PropertyType,
     ListingStatus Status,
     int? Bedrooms,
     int? Bathrooms,

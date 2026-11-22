@@ -9,8 +9,8 @@ public sealed record PropertySummaryResponse(
     string City,
     string OwnerName,
     string OwnerPhoneNumber,
-    PropertyPurpose Purpose,
-    PropertyType Type,
+    PropertyConfigurationResponse PropertyPurpose,
+    PropertyConfigurationResponse PropertyType,
     ListingStatus Status,
     string? CoverImageUrl,
     DateTime CreatedAtUtc
