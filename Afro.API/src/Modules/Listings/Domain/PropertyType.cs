@@ -5,11 +5,11 @@ namespace Afro.API.src.Modules.Listings.Domain;
 public sealed class PropertyType
 {
     public Guid Id { get; private set; }
-    public string  Code  { get; set; } = null!;
-    public string  Name  { get; set; } = null!;
-    public string? Description  { get; set; }
-    public bool IsActive { get; set; } 
-    public int  DisplayOrder { get; set; }
+    public string  Code  { get; private set; } = null!;
+    public string  Name  { get; private set; } = null!;
+    public string? Description  { get; private set; }
+    public bool IsActive { get; private set; } 
+    public int  DisplayOrder { get; private set; }
     public DateTime CreatedAtUtc { get; private set; }
     public DateTime UpdatedAtUtc { get; private set; }
 
@@ -32,9 +32,8 @@ public sealed class PropertyType
         };
     }
 
-    public void Update(string code, string name, string? description, int displayOrder)
+    public void Update(string name, string? description, int displayOrder)
     {
-        Code = code.NormalizeCode();
         Name = name.NormalizeName();
         Description = description?.NormalizeDescription();
         DisplayOrder = displayOrder;
@@ -56,7 +55,7 @@ public sealed class PropertyType
     {
         if (!IsActive)
         {
-            throw new InvalidOperationException("Property type if already inactive");
+            throw new InvalidOperationException("Property type is already inactive");
         }
 
         IsActive = false;

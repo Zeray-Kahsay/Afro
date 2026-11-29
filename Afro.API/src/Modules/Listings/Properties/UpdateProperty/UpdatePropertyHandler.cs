@@ -40,7 +40,7 @@ public sealed class UpdatePropertyHandler(AppDbContext dbContext)
             return Result<PropertyResponse>.Failure(ListingErrors.PropertyPurposeNotFound);
         }
 
-        var propertyType = await dbContext.Set<PropertyType>()
+        var propertyType = await dbContext.Set<Domain.PropertyType>()
                 .FirstOrDefaultAsync(x => x.Id == command.PropertyTypeId && x.IsActive, ct);
 
         if (propertyType is null || !propertyType.IsActive)

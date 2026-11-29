@@ -29,7 +29,7 @@ public sealed class CreatePropertyHandler(AppDbContext dbContext)
             return Result<PropertyResponse>.Failure(ListingErrors.PropertyPurposeNotFound);
         }
 
-        var type = await dbContext.Set<PropertyType>()
+        var type = await dbContext.Set<Domain.PropertyType>()
                 .FirstOrDefaultAsync(x => x.Id == command.PropertyTypeId && x.IsActive, ct);
 
         if (type is null || !type.IsActive)

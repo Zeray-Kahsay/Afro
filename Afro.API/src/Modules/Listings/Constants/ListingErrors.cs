@@ -105,5 +105,20 @@ public static class ListingErrors
             "Listings.PropertyTypeNotFound",
             "Property Type not found"
         );
+    public static readonly Error PropertyTypeCodeAlreadyExists =
+        new(
+            "Listings.PropertyTypeCodeAlreadyExists",
+            "Property Type with this code  already exists"
+        );
+    public static readonly Error PropertyTypeAlreadyActive =
+        new(
+            "Listings.PropertyTypeAlreadyActive",
+            "Property Type is already active"
+        );
+    public static readonly Error PropertyTypeAlreadyInactive =
+        new(
+            "Listings.PropertyTypeAlreadyInactive",
+            "Property Type is already inactive"
+        );
 
 }

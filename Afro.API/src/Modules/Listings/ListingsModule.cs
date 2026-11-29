@@ -8,6 +8,8 @@ using Afro.API.src.Modules.Listings.Owners.UpdateOwner;
 using Afro.API.src.Modules.Listings.Properties.ArchiveProperty;
 using Afro.API.src.Modules.Listings.Properties.CreateProperty;
 using Afro.API.src.Modules.Listings.Properties.GetProperty;
+using Afro.API.src.Modules.Listings.Properties.PropertyType.Handlers;
+using Afro.API.src.Modules.Listings.Properties.PropertyType.Validators;
 using Afro.API.src.Modules.Listings.Properties.PublishProperty;
 using Afro.API.src.Modules.Listings.Properties.SearchProperties;
 using Afro.API.src.Modules.Listings.Properties.SetPropertyCoverImage;
@@ -55,6 +57,22 @@ public static class ListingsModule
         services.AddScoped<ClearOwnerHandler>();
 
         services.AddScoped<UploadPropertyImagesHandler>();
+
+        services.AddScoped<CreatePropertyTypeHandler>();
+        services.AddScoped<CreatePropertyTypeValidator>();
+
+        services.AddScoped<UpdatePropertyTypeHandler>();
+        services.AddScoped<UpdatePropertyTypeValidator>();
+
+        services.AddScoped<GetPropertyTypeHandler>();
+
+        services.AddScoped<SearchPropertyTypesHandler>();
+
+        services.AddScoped<ActivatePropertyTypeHandler>();
+
+        services.AddScoped<DeactivatePropertyTypeHandler>();
+
+        services.AddScoped<GetActivePropertyTypesHandler>();
 
 
 

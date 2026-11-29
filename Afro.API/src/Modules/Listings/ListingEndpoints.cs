@@ -8,6 +8,7 @@ using Afro.API.src.Modules.Listings.Owners.UpdateOwner;
 using Afro.API.src.Modules.Listings.Properties.ArchiveProperty;
 using Afro.API.src.Modules.Listings.Properties.CreateProperty;
 using Afro.API.src.Modules.Listings.Properties.GetProperty;
+using Afro.API.src.Modules.Listings.Properties.PropertyType.Endpoints;
 using Afro.API.src.Modules.Listings.Properties.PublishProperty;
 using Afro.API.src.Modules.Listings.Properties.SearchProperties;
 using Afro.API.src.Modules.Listings.Properties.SetPropertyCoverImage;
@@ -52,6 +53,10 @@ public static class ListingEndpoints
         group.MapArchiveProperty();
 
         group.MapUpdateProperty();
+
+        group.MapPropertyTypeEndpoints();
+
+        // Property configuration endpoints 
 
 
 

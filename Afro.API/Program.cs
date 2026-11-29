@@ -4,6 +4,7 @@ using Afro.API.src.BuildingBlocks.Storage;
 using Afro.API.src.Infrastructure.Persistence;
 using Afro.API.src.Infrastructure.Seed;
 using Afro.API.src.Modules.Identity;
+using Afro.API.src.Modules.Identity.Constants;
 using Afro.API.src.Modules.Listings;
 using Afro.API.src.Modules.Media;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,15 @@ builder.Services.ConfigureHttpJsonOptions(
             new JsonStringEnumConverter());
     }
 );
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(Policies.AppPolicies, policy => 
+        policy.RequireRole(RoleNames.Admin, RoleNames.Agent));
+    
+    options.AddPolicy(Policies.AdminOnly, policy => 
+        policy.RequireRole(RoleNames.Admin));
+});
 
 builder.Services.AddCors(options =>
 {
