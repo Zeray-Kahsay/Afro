@@ -5,6 +5,6 @@ export const baseApi =
   createApi({
     reducerPath: "api",
     baseQuery: baseQueryWithReauth,
-    tagTypes: ["Owners", "Properties"],
+    tagTypes: ["Owners", "Properties", "PropertyConfigurations"],
     endpoints: () => ({}),
   });

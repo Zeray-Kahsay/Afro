@@ -1,4 +1,3 @@
-using Afro.API.src.Infrastructure.Migrations;
 using Afro.API.src.Modules.Listings.Properties;
 
 namespace Afro.API.src.Modules.Listings.Domain;
@@ -6,7 +5,7 @@ namespace Afro.API.src.Modules.Listings.Domain;
 public sealed class PropertyPurpose
 {
     public Guid Id { get; private set; }
-    public string Code { get; set; } = null!;
+    public string Code { get; private set; } = null!;
     public string Name { get; private set; } = null!;
     public string? Description { get; private set; }
     public bool IsActive { get; private set; }
@@ -14,7 +13,7 @@ public sealed class PropertyPurpose
     public DateTime CreatedAtUtc { get; private set; }
     public DateTime UpdatedAtUtc { get; private set; }
 
-    public PropertyPurpose() { }
+    private PropertyPurpose() { }
 
     public static PropertyPurpose Create(string code, string name, string? description, int displayOrder)
     {
@@ -34,9 +33,8 @@ public sealed class PropertyPurpose
 
     }
 
-    public void Update(string code, string name, string? description, int displayOrder)
+    public void Update(string name, string? description, int displayOrder)
     {
-        Code = code.NormalizeCode();
         Name = name.NormalizeName();
         Description = description?.NormalizeDescription();
         DisplayOrder = displayOrder;
@@ -88,8 +86,6 @@ public sealed class PropertyPurpose
             UpdatedAtUtc = now,
         };
     }
-
-
 
 
 }

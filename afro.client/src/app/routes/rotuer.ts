@@ -8,6 +8,7 @@ import { DashboardLayout } from "../layouts/DashboardLayout";
 import { OwnerListPage } from "@/features/owners/pages/OwnerListPage";
 import { OwnerDetailsPage } from "@/features/owners/pages/OwnerDetailsPage";
 import { EditOwnerPage } from "@/features/owners/pages/EditOwnerPage";
+import CreatePropertyPage from "@/features/properties/pages/CreatePropertyPage";
 
 export const router = createBrowserRouter([
     {
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
                     { path: "/owners/:ownerId", element: createElement(OwnerDetailsPage) },
                     { path: "/owners/create", element: createElement(CreateOwnerPage) },
                     { path: "/owners/:ownerId/edit", element: createElement(EditOwnerPage) },
+                    { path: "/properties/create", element: createElement(CreatePropertyPage) }
                 ],
             },
         ],

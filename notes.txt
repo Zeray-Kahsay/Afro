@@ -134,3 +134,23 @@ Never interpret a Cloudinary API outage as a missing image.
 One more consideration: your current handler verifies 
 assets before starting the database transaction.
  That is deliberate: external network calls should not hold SQL Server transactions open. The concurrency token protects finalization when two requests race.
+
+## PropertyForm requirements 
+| Section             | Fields |
+| Ownership |         Property Owner |
+| Basic information   | Title, Description, Price |
+| Classification      | Property Purpose, Property Type |
+| Property details    | Bedrooms, Bathrooms, Area |
+| Location            | Country, City, Address |
+
+Dynamic configuration
+used: 
+- useGetActivePropertyTypesQuery
+- useGetActivePropertyPurposesQuery
+The form submits propertyTypeId and propertyPurposeId, not display names.
+
+1, Property listing — display properties with server-side pagination.
+2. Property details — view complete property information, including owner and configuration details.
+3. Edit Property — update property information and classification.
+4. Archive Property — implement the archive workflow.
+5. Property images — upload multiple images, designate a cover image, and manage existing images.

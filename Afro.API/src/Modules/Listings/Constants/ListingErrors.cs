@@ -94,11 +94,6 @@ public static class ListingErrors
             "The property has exceeded the maximum number of allowed images"
         );
 
-    public static readonly Error PropertyPurposeNotFound =
-        new(
-            "Listings.PropertyPurposeNotFound",
-            "Property Purpose not found"
-        );
 
     public static readonly Error PropertyTypeNotFound =
         new(
@@ -119,6 +114,30 @@ public static class ListingErrors
         new(
             "Listings.PropertyTypeAlreadyInactive",
             "Property Type is already inactive"
+        );
+
+    public static readonly Error PropertyPurposeNotFound =
+    new(
+        "Listings.PropertyPurposeNotFound",
+        "Property purpose was not found."
+    );
+
+    public static readonly Error PropertyPurposeCodeAlreadyExists =
+        new(
+            "Listings.PropertyPurposeCodeAlreadyExists",
+            "A property purpose with this code already exists."
+        );
+
+    public static readonly Error PropertyPurposeAlreadyActive =
+        new(
+            "Listings.PropertyPurposeAlreadyActive",
+            "Property purpose is already active."
+        );
+
+    public static readonly Error PropertyPurposeAlreadyInactive =
+        new(
+            "Listings.PropertyPurposeAlreadyInactive",
+            "Property purpose is already inactive."
         );
 
 }

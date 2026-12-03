@@ -1,6 +1,6 @@
 import { baseApi } from "@/api/baseApi";
 import type { CreatePropertyRequest } from "../types/createPropertyRequest";
-import type { ListingStatus, PropertyPurpose, PropertyType } from "../types/property";
+import type { ListingStatus } from "../types/property";
 
 export interface PropertyResponse {
     id: string;
@@ -8,8 +8,8 @@ export interface PropertyResponse {
     title: string;
     description: string; 
     price: number;
-    purpose: PropertyPurpose;
-    type: PropertyType;
+    propertyPurposeId: string;
+    propertyTypeId: string;
     status: ListingStatus;
     country: string;
     city: string;

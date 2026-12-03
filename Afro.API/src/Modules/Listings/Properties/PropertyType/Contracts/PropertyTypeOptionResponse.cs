@@ -4,7 +4,7 @@ public sealed record PropertyTypeOptionResponse(
     Guid Id,
     string Code,
     string Name,
-    int DispalyOrder
+    int DisplayOrder
 );
 
 

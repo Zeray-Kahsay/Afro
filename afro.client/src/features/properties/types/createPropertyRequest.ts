@@ -1,4 +1,3 @@
-import type { PropertyPurpose, PropertyType } from "./property";
 
 
 
@@ -7,11 +6,14 @@ export interface CreatePropertyRequest {
   title: string;
   description: string;
   price: number;
-  purpose: PropertyPurpose;
-  type: PropertyType;
+
+  propertyPurposeId: string;
+  propertyTypeId: string;
+
   bedrooms: number | null;
   bathrooms: number | null;
   area: number | null; 
+  
   country: string;
   city: string;
   addressLine: string | null; 

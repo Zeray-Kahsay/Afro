@@ -16,20 +16,23 @@ public static class PropertyTypeEndpoints
     public static RouteGroupBuilder MapPropertyTypeEndpoints(
         this RouteGroupBuilder group)
     {
-        var propertyTypes = group.MapGroup("/admin/property-types")
+        var adminGroup = group.MapGroup("/admin/property-types")
             .WithTags("Admin - Property Types")
             .RequireAuthorization(policy =>
                policy.RequireRole(RoleNames.Admin));
 
-        propertyTypes.MapCreatePropertyType();
-        propertyTypes.MapUpdatePropertyType();
-        propertyTypes.MapGetPropertyType();
-        propertyTypes.MapSearchPropertyTypes();
-        propertyTypes.MapActivatePropertyType();
-        propertyTypes.MapDeactivatePropertyType();
-        propertyTypes.MapGetActivePropertyTypes();
+        // Admin Endpoints
+        adminGroup.MapCreatePropertyType();
+        adminGroup.MapUpdatePropertyType();
+        adminGroup.MapGetPropertyType();
+        adminGroup.MapSearchPropertyTypes();
+        adminGroup.MapActivatePropertyType();
+        adminGroup.MapDeactivatePropertyType();
 
-        return propertyTypes;
+        // Public Endpoints
+        group.MapGetActivePropertyTypes();
+
+        return group;
     }
 
     private static RouteGroupBuilder MapGetActivePropertyTypes(this RouteGroupBuilder group)
