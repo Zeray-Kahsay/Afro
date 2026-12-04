@@ -7,7 +7,7 @@ export function Sidebar(){
   return (
     <aside className="w-64 border-r bg-white">
       <div className="p-6 font-semibold text-xl">
-          Site Admin
+          Afro Admin
       </div>
       <nav className="px-3">
         {

@@ -49,6 +49,7 @@ public static class ListingsModule
         services.AddScoped<PublishPropertyHandler>();
 
         services.AddScoped<SearchPropertiesHandler>();
+        services.AddScoped<SearchPropertiesValidator>();
         services.AddScoped<ArchivePropertyHandler>();
 
         services.AddScoped<UpdatePropertyHandler>();

@@ -19,6 +19,7 @@ import {
 } from "@/features/owners/api/ownerApi";
 
 import { OwnerStatusFilter } from "@/features/owners/types/OwnerStatusFilter";
+import { useNavigate } from "react-router-dom";
 
 const inputClass =
     "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100";
@@ -45,11 +46,11 @@ const defaultValues: CreatePropertyFormValues = {
 };
 
 export function PropertyForm() {
-
     const [ownerSearch, setOwnerSearch] = useState("");
     const [debouncedOwnerSearch, setDebouncedOwnerSearch] = useState("");
 
     const [successMessage, setSuccessMessage] = useState("");
+    const navigate = useNavigate();
 
     const [createProperty, {
         isLoading: isCreating,
@@ -203,6 +204,7 @@ export function PropertyForm() {
             form.reset(defaultValues);
             setOwnerSearch("");
             setDebouncedOwnerSearch("");
+            navigate("/properties");
 
         } catch (error) {
 
@@ -577,7 +579,11 @@ export function PropertyForm() {
                                 )}
                             </div>
 
-                            <div>
+
+                        </div>
+                    )}
+
+                            <div className="mt-5 w-1/2">
                                 <label className={labelClass}>
                                     Area (m²)
                                 </label>
@@ -599,10 +605,6 @@ export function PropertyForm() {
                                     </p>
                                 )}
                             </div>
-
-                        </div>
-                    )}
-
                 </section>
 
                 {/* LOCATION */}

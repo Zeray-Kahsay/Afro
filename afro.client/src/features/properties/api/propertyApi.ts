@@ -1,6 +1,6 @@
 import { baseApi } from "@/api/baseApi";
 import type { CreatePropertyRequest } from "../types/createPropertyRequest";
-import type { ListingStatus } from "../types/property";
+import type { ListingStatus, SearchPropertiesParams, SearchPropertiesResponse } from "../types/property";
 
 export interface PropertyResponse {
     id: string;
@@ -8,8 +8,16 @@ export interface PropertyResponse {
     title: string;
     description: string; 
     price: number;
-    propertyPurposeId: string;
-    propertyTypeId: string;
+    propertyPurpose: {
+        id: string;
+        code: string;
+        name: string;
+    };
+    propertyType: {
+        id: string;
+        code: string;
+        name: string;
+    };
     status: ListingStatus;
     country: string;
     city: string;
@@ -27,6 +35,22 @@ export const propertyApi = baseApi.injectEndpoints({
             invalidatesTags: ["Properties"],
         }),
 
+        searchProperties: builder.query<SearchPropertiesResponse, SearchPropertiesParams>({
+            query: (params) => ({
+                url: "/properties",
+                method: "GET",
+                params,
+            }),
+            providesTags: (result) => 
+                result 
+               ? [
+                    ...result.properties.map((property) => ({ type: "Properties" as const, id: property.id })),
+                    { type: "Properties", id: "LIST" },
+                ] 
+                : [{ type: "Properties", id: "LIST" }],
+        })
+            ,          
+
 
 
     }),// end of endpoints
@@ -34,5 +58,7 @@ export const propertyApi = baseApi.injectEndpoints({
 
 export const {
     useCreatePropertyMutation,
+    useSearchPropertiesQuery,
+
 } = propertyApi;
 

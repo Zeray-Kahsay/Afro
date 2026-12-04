@@ -16,9 +16,11 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
         // Search by TITLE || DESCRIPTION
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
+            var search = query.Search.Trim();
+
             properties = properties.Where(x =>
-                x.Title.Contains(query.Search) ||
-                x.Description.Contains(query.Search)
+                x.Title.Contains(search) ||
+                x.Description.Contains(search)
             );
         }
 
@@ -50,14 +52,14 @@ public sealed class SearchPropertiesHandler(AppDbContext dbContext)
         if (!string.IsNullOrWhiteSpace(query.Country))
         {
             var country = query.Country.Trim();
-            properties = properties.Where(x => x.Country == query.Country);
+            properties = properties.Where(x => x.Country == country);
         }
 
         // City
         if (!string.IsNullOrWhiteSpace(query.City))
         {
             var city = query.City.Trim();
-            properties = properties.Where(x => x.City == query.City);
+            properties = properties.Where(x => x.City == city);
         }
 
         // Price

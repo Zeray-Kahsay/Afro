@@ -9,6 +9,7 @@ import { OwnerListPage } from "@/features/owners/pages/OwnerListPage";
 import { OwnerDetailsPage } from "@/features/owners/pages/OwnerDetailsPage";
 import { EditOwnerPage } from "@/features/owners/pages/EditOwnerPage";
 import CreatePropertyPage from "@/features/properties/pages/CreatePropertyPage";
+import { PropertiesPage } from "@/features/properties/pages/PropertiesPage";
 
 export const router = createBrowserRouter([
     {
@@ -21,10 +22,12 @@ export const router = createBrowserRouter([
                 element: createElement(DashboardLayout),
                 children:[
                     { path: "/", element: createElement(DashboardPage) },
+
                     { path: "/owners", element: createElement(OwnerListPage) },
-                    { path: "/owners/:ownerId", element: createElement(OwnerDetailsPage) },
                     { path: "/owners/create", element: createElement(CreateOwnerPage) },
+                    { path: "/owners/:ownerId", element: createElement(OwnerDetailsPage) },
                     { path: "/owners/:ownerId/edit", element: createElement(EditOwnerPage) },
+                    { path: "/properties", element: createElement(PropertiesPage) },
                     { path: "/properties/create", element: createElement(CreatePropertyPage) }
                 ],
             },
